@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "preserve",
+    "baseUrl": ".",
+    "paths": {
+      "@jeb/shared/*": ["packages/shared/src/*"],
+      "@jeb/web/*": ["apps/web/src/*"]
+    }
+  },
+  "exclude": ["node_modules", ".git", ".next", "dist", "build"]
+}

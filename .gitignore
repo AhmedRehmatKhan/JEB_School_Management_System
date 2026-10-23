@@ -1,0 +1,67 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+
+# Environment files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.env*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Testing
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+blob-report/
+.playwright/
+
+# Turbo
+.turbo/
+
+# Expo
+.expo/
+.expo-shared/
+
+# Supabase
+supabase/.temp/
+supabase/functions/.temp/
+
+# Generated
+*.generated.ts
+supabase/generated/
+
+# Misc
+*.pem
+*.key
+*.crt
+
+# Husky
+.husky/_/

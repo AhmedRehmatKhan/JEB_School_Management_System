@@ -1,0 +1,280 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-brand: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand: sampled from the JEB OS logo — navy #003387, bright blue #0489e1, leaf green #51b742 */
+  --color-royal-50: #eef5ff;
+  --color-royal-100: #dcebff;
+  --color-royal-200: #bcd8ff;
+  --color-royal-300: #8cbaff;
+  --color-royal-400: #5598f7;
+  --color-royal-500: #2a7ae2;
+  --color-royal-600: #0f5bbf;
+  --color-royal-700: #003387;
+  --color-royal-800: #002a6b;
+  --color-royal-900: #001c49;
+  --color-royal-950: #000f29;
+
+  --color-bright-50: #eaf7ff;
+  --color-bright-100: #d4efff;
+  --color-bright-200: #a9dfff;
+  --color-bright-300: #78ccff;
+  --color-bright-400: #45b7fb;
+  --color-bright-500: #0489e1;
+  --color-bright-600: #036eb5;
+  --color-bright-700: #025389;
+  --color-bright-800: #02375c;
+  --color-bright-900: #011c2f;
+
+  --color-brand-green-50: #eef8ed;
+  --color-brand-green-100: #ddf1db;
+  --color-brand-green-200: #bbe3b7;
+  --color-brand-green-300: #99d593;
+  --color-brand-green-400: #77c76f;
+  --color-brand-green-500: #51b742;
+  --color-brand-green-600: #419335;
+  --color-brand-green-700: #316e28;
+  --color-brand-green-800: #20491a;
+  --color-brand-green-900: #10250d;
+
+  /* Cool campus paper + blue-grey ink — bright, not beige. */
+  --color-paper-50: #fbfdff;
+  --color-paper-100: #f2f7fd;
+  --color-paper-200: #e4eef9;
+
+  /* Warm uniform brown, carried through for the boys' trousers and small accents. */
+  --color-brass-200: #f4e6d7;
+  --color-brass-300: #e8cfb8;
+  --color-brass-400: #cf9d74;
+  --color-brass-500: #ad7049;
+  --color-brass-600: #87512f;
+
+  --color-cocoa-50: #fbf2e9;
+  --color-cocoa-100: #f5e1cd;
+  --color-cocoa-200: #ebc5a6;
+  --color-cocoa-300: #dda27a;
+  --color-cocoa-400: #c77e51;
+  --color-cocoa-500: #a85f37;
+  --color-cocoa-600: #864826;
+  --color-cocoa-700: #66361d;
+  --color-cocoa-800: #452416;
+  --color-cocoa-900: #2c170e;
+
+  /* Remapped neutrals: every existing slate-* utility now reads cool and academic. */
+  --color-slate-50: #f5f9fd;
+  --color-slate-100: #eaf2fa;
+  --color-slate-200: #d8e5f2;
+  --color-slate-300: #b7cce2;
+  --color-slate-400: #8ba7c2;
+  --color-slate-500: #647f9b;
+  --color-slate-600: #4b647e;
+  --color-slate-700: #384f66;
+  --color-slate-800: #263b50;
+  --color-slate-900: #15283b;
+  --color-slate-950: #0b1725;
+
+  /* Illustration palette: the actual boys-campus uniform and materials. */
+  --color-uniform-blue: #2f6fd0;
+  --color-uniform-blue-dark: #2459a8;
+  --color-uniform-brown: #7a4a2d;
+  --color-uniform-brown-dark: #57321e;
+  --color-uniform-rose: #dc5f8f;
+  --color-uniform-rose-dark: #b83f6e;
+  --color-uniform-white: #fffafc;
+  --color-uniform-white-dark: #efd8e2;
+  --color-skin-light: #f1c7a3;
+  --color-skin-medium: #cd8f60;
+  --color-skin-deep: #8e5a3c;
+  --color-hair-dark: #241610;
+  --color-hair-brown: #4a2b1b;
+  --color-shoe: #12263e;
+  --color-building: #fbf7ee;
+  --color-chalk: #e8f5ee;
+
+  --shadow-card: 0 1px 2px rgb(8 42 94 / 0.05), 0 20px 50px -32px rgb(8 42 94 / 0.4);
+  --shadow-lift: 0 2px 4px rgb(8 42 94 / 0.06), 0 30px 60px -36px rgb(8 42 94 / 0.5);
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background-color: #eef6ff;
+  background-image:
+    linear-gradient(rgb(15 91 191 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(15 91 191 / 0.035) 1px, transparent 1px),
+    radial-gradient(70rem 36rem at 108% -12%, rgb(4 137 225 / 0.13), transparent 62%),
+    radial-gradient(55rem 28rem at -10% 2%, rgb(81 183 66 / 0.08), transparent 55%);
+  background-size:
+    32px 32px,
+    32px 32px,
+    auto,
+    auto;
+  background-attachment: fixed;
+  color: #15283b;
+}
+
+.campus-surface {
+  background-color: #eef6ff;
+  background-image:
+    linear-gradient(rgb(15 91 191 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(15 91 191 / 0.035) 1px, transparent 1px),
+    radial-gradient(70rem 36rem at 108% -12%, rgb(4 137 225 / 0.13), transparent 62%),
+    radial-gradient(55rem 28rem at -10% 2%, rgb(81 183 66 / 0.08), transparent 55%);
+  background-size:
+    32px 32px,
+    32px 32px,
+    auto,
+    auto;
+  background-attachment: fixed;
+}
+
+.campus-sidebar {
+  background-color: #000f29;
+  background-image: linear-gradient(175deg, #000f29 0%, #001c49 60%, #002a6b 100%);
+}
+
+[data-campus='mingc'] {
+  --color-royal-50: #fff1f6;
+  --color-royal-100: #ffe4ee;
+  --color-royal-200: #fecdd9;
+  --color-royal-300: #fda4bf;
+  --color-royal-400: #fb719e;
+  --color-royal-500: #f43f7f;
+  --color-royal-600: #e11d63;
+  --color-royal-700: #be185d;
+  --color-royal-800: #9d174d;
+  --color-royal-900: #831843;
+  --color-royal-950: #4a0d27;
+
+  --color-bright-50: #fff5f8;
+  --color-bright-100: #ffe8ef;
+  --color-bright-200: #ffd1e0;
+  --color-bright-300: #ffaac6;
+  --color-bright-400: #ff7aa6;
+  --color-bright-500: #f43f7f;
+  --color-bright-600: #db2777;
+  --color-bright-700: #be185d;
+  --color-bright-800: #9d174d;
+  --color-bright-900: #831843;
+
+  --color-paper-50: #fffbfd;
+  --color-paper-100: #fff4f8;
+  --color-paper-200: #fbe4ed;
+
+  --color-brass-200: #fbe4ec;
+  --color-brass-300: #f6c9d8;
+  --color-brass-400: #efa8c0;
+  --color-brass-500: #e07a9f;
+  --color-brass-600: #be4d77;
+
+  --color-cocoa-50: #fdf2f6;
+  --color-cocoa-100: #fbe3eb;
+  --color-cocoa-200: #f6c8d8;
+  --color-cocoa-300: #eda3bd;
+  --color-cocoa-400: #df7a9f;
+  --color-cocoa-500: #c8557f;
+  --color-cocoa-600: #a83c63;
+  --color-cocoa-700: #872c4e;
+  --color-cocoa-800: #631f39;
+  --color-cocoa-900: #3f1324;
+
+  --color-slate-50: #fdf7fa;
+  --color-slate-100: #faeef4;
+  --color-slate-200: #f2dce6;
+  --color-slate-300: #e3c1d0;
+  --color-slate-400: #c797ad;
+  --color-slate-500: #a8728b;
+  --color-slate-600: #8a5570;
+  --color-slate-700: #6f4259;
+  --color-slate-800: #543244;
+  --color-slate-900: #37202d;
+  --color-slate-950: #221019;
+}
+
+[data-campus='mingc'].campus-surface {
+  background-color: #fff4f8;
+  background-image:
+    linear-gradient(rgb(219 39 119 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(219 39 119 / 0.035) 1px, transparent 1px),
+    radial-gradient(70rem 36rem at 108% -12%, rgb(244 63 127 / 0.14), transparent 62%),
+    radial-gradient(55rem 28rem at -10% 2%, rgb(246 201 216 / 0.36), transparent 55%);
+}
+
+[data-campus='mingc'] .campus-sidebar {
+  background-color: #3b0721;
+  background-image: linear-gradient(175deg, #2c0518 0%, #5b0f33 58%, #831843 100%);
+}
+
+[data-campus='mingc'] .uniform-stripe {
+  background: linear-gradient(
+    90deg,
+    var(--color-royal-700) 0 44%,
+    var(--color-bright-500) 44% 72%,
+    var(--color-uniform-white-dark) 72% 100%
+  );
+}
+
+[data-campus='group'] .campus-sidebar {
+  background-color: #000f29;
+  background-image: linear-gradient(175deg, #000f29 0%, #001c49 55%, #4a0d27 100%);
+}
+
+[data-campus='group'] .uniform-stripe {
+  background: linear-gradient(
+    90deg,
+    var(--color-royal-700) 0 36%,
+    var(--color-bright-500) 36% 62%,
+    var(--color-uniform-rose) 62% 82%,
+    var(--color-uniform-white-dark) 82% 100%
+  );
+}
+
+::selection {
+  background: rgb(4 137 225 / 0.2);
+}
+
+[data-campus='mingc'] ::selection {
+  background: rgb(219 39 119 / 0.18);
+}
+
+.uniform-stripe {
+  background: linear-gradient(
+    90deg,
+    var(--color-royal-700) 0 48%,
+    var(--color-bright-500) 48% 76%,
+    var(--color-cocoa-500) 76% 100%
+  );
+}
+
+*:focus-visible {
+  outline: 2px solid var(--color-bright-600);
+  outline-offset: 2px;
+}
+
+@media (max-width: 639px) {
+  .table-scroll {
+    background:
+      linear-gradient(to right, #ffffff 30%, rgb(255 255 255 / 0)) left center,
+      linear-gradient(to left, #ffffff 30%, rgb(255 255 255 / 0)) right center,
+      radial-gradient(farthest-side at 0 50%, rgb(26 35 52 / 0.09), transparent) left center,
+      radial-gradient(farthest-side at 100% 50%, rgb(26 35 52 / 0.09), transparent) right center;
+    background-repeat: no-repeat;
+    background-size:
+      32px 100%,
+      32px 100%,
+      10px 100%,
+      10px 100%;
+    background-attachment: local, local, scroll, scroll;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-slate-300) transparent;
+  }
+
+  .table-scroll td[colspan] {
+    text-align: left;
+  }
+}
