@@ -67,3 +67,8 @@ supabase/generated/
 
 # Husky
 .husky/_/
+
+# CI workflow — kept local only until the GitHub token gains `workflow` scope.
+# Fix: run `gh auth login --scopes workflow` in a terminal, approve the device
+# code in the browser, then delete the two lines below and commit the folder.
+.github/workflows/
