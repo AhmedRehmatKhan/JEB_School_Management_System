@@ -56,14 +56,14 @@ export async function PageHeader({
   return (
     <header
       className={cn(
-        'relative overflow-hidden rounded-[1.6rem] border border-slate-200/90 bg-white shadow-card',
+        'relative overflow-hidden rounded-[1.6rem] border border-slate-200/90 bg-white shadow-card motion-safe:animate-reveal',
         className
       )}
     >
-      <span aria-hidden className="uniform-stripe absolute inset-x-0 top-0 h-1" />
+      <span aria-hidden className="uniform-stripe absolute inset-x-0 top-0 z-20 h-1" />
       <div
         aria-hidden
-        className="pointer-events-none absolute right-5 top-1/2 hidden -translate-y-1/2 md:block"
+        className="pointer-events-none absolute right-5 top-1/2 hidden -translate-y-1/2 motion-safe:animate-[reveal_0.5s_cubic-bezier(0.22,1,0.36,1)_0.15s_both] md:block"
       >
         <span className="absolute -right-2 -top-2 h-24 w-24 rotate-3 rounded-2xl border border-dashed border-bright-300/80" />
         <div className="relative h-24 w-24 rotate-1 overflow-hidden rounded-2xl border-4 border-white bg-bright-50 shadow-lift">
@@ -84,9 +84,12 @@ export async function PageHeader({
         {back ? (
           <Link
             href={back.href}
-            className="mb-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-slate-500 transition-colors hover:text-royal-700"
+            className="group mb-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-slate-500 transition-colors hover:text-royal-700"
           >
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
+            <ArrowLeft
+              className="h-3.5 w-3.5 transition-transform duration-150 group-hover:-translate-x-0.5"
+              aria-hidden
+            />
             {back.label}
           </Link>
         ) : null}
@@ -94,12 +97,12 @@ export async function PageHeader({
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
           <div className="min-w-0">
             {eyebrow ? (
-              <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.24em] text-slate-500">
+              <p className="eyebrow flex items-center gap-2 text-slate-500">
                 <span className="h-1.5 w-1.5 rounded-full bg-bright-500" aria-hidden />
                 {eyebrow}
               </p>
             ) : null}
-            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
+            <div className={cn('flex flex-wrap items-center gap-x-3 gap-y-2', eyebrow && 'mt-2')}>
               <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-[2.15rem] sm:leading-[1.08]">
                 {title}
               </h1>

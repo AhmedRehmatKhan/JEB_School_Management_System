@@ -41,7 +41,7 @@ export default function LoginPage() {
             </span>
           </div>
 
-          <div className="relative mt-8 max-w-xl xl:mt-10">
+          <div className="relative mt-8 max-w-xl xl:mt-10 motion-safe:animate-[reveal_0.55s_cubic-bezier(0.22,1,0.36,1)_0.12s_both]">
             <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-bright-300">
               JEB OS · Campus portal
             </p>
@@ -148,7 +148,7 @@ export default function LoginPage() {
         </section>
 
         <section className="relative flex items-center justify-center bg-paper-50 px-4 py-10 sm:px-8 lg:px-10">
-          <div className="w-full max-w-md">
+          <div className="w-full max-w-md motion-safe:animate-[reveal_0.5s_cubic-bezier(0.22,1,0.36,1)_0.1s_both]">
             <div className="relative mb-8 overflow-hidden rounded-2xl bg-royal-950 p-5 lg:hidden">
               <span aria-hidden className="uniform-stripe absolute inset-x-0 top-0 h-1" />
               <SchoolScene

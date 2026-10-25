@@ -271,9 +271,7 @@ export default async function DashboardPage() {
 
       <section className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-card">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/70 px-5 py-3.5">
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-brass-600">
-            This session at a glance
-          </p>
+          <p className="eyebrow text-brass-600">This session at a glance</p>
           <p className="text-[11px] font-medium text-slate-400">Live from the school register</p>
         </div>
         <div
@@ -298,7 +296,7 @@ export default async function DashboardPage() {
                   </p>
                   <span
                     className={cn(
-                      'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg',
+                      'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-transform duration-150 group-hover:translate-x-0.5',
                       highlighted
                         ? 'bg-white/10 text-bright-200'
                         : 'border border-slate-200 bg-slate-50 text-slate-500'
@@ -309,11 +307,11 @@ export default async function DashboardPage() {
                 </div>
                 <p
                   className={cn(
-                    'mt-auto pt-6 font-display font-extrabold leading-none tracking-tight',
+                    'mt-auto pt-6 font-ledger font-semibold leading-none tracking-tight',
                     highlighted ? 'text-white' : 'text-slate-900',
                     typeof card.value === 'string' && card.value.length > 9
-                      ? 'text-xl'
-                      : 'text-[1.8rem]'
+                      ? 'text-lg'
+                      : 'text-[1.7rem]'
                   )}
                 >
                   {card.value === null ? '—' : card.value}
@@ -327,7 +325,7 @@ export default async function DashboardPage() {
               highlighted && 'bg-royal-700',
               card.href &&
                 !highlighted &&
-                'transition-colors hover:bg-bright-50 focus-visible:bg-bright-50'
+                'cursor-pointer transition-colors duration-150 hover:bg-bright-50 focus-visible:bg-bright-50 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-bright-600'
             );
 
             return card.href ? (
@@ -347,9 +345,7 @@ export default async function DashboardPage() {
         <Card className="overflow-hidden p-0">
           <div className="flex flex-wrap items-end justify-between gap-2 border-b border-slate-200/70 px-5 py-4">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-brass-600">
-                Shortcuts
-              </p>
+              <p className="eyebrow text-brass-600">Shortcuts</p>
               <h2 className="mt-1 font-display text-xl font-bold tracking-tight text-slate-900">
                 Back to the day
               </h2>
@@ -361,9 +357,9 @@ export default async function DashboardPage() {
               <Link
                 key={shortcut.href}
                 href={shortcut.href}
-                className="group flex items-start gap-3 bg-white p-5 transition-colors hover:bg-bright-50"
+                className="group flex cursor-pointer items-start gap-3 bg-white p-5 transition-colors duration-150 hover:bg-bright-50 focus-visible:bg-bright-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-bright-600"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-bright-100 bg-bright-50 text-royal-700 transition-colors group-hover:border-royal-200 group-hover:bg-white">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-bright-100 bg-bright-50 text-royal-700 transition-[background-color,border-color,transform] duration-150 group-hover:border-royal-200 group-hover:bg-white group-hover:scale-105">
                   <shortcut.icon className="h-4 w-4" aria-hidden />
                 </span>
                 <span className="min-w-0">
@@ -375,7 +371,7 @@ export default async function DashboardPage() {
                   </span>
                 </span>
                 <ArrowUpRight
-                  className="ml-auto h-4 w-4 shrink-0 text-slate-300 transition-colors group-hover:text-royal-700"
+                  className="ml-auto h-4 w-4 shrink-0 text-slate-300 transition-[color,transform] duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-royal-700"
                   aria-hidden
                 />
               </Link>
@@ -389,9 +385,7 @@ export default async function DashboardPage() {
           <div aria-hidden className="absolute inset-y-0 left-0 w-1.5 bg-royal-700" />
           <div className="flex flex-wrap items-center justify-between gap-4 p-5 pl-6 sm:p-6 sm:pl-7">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-brass-600">
-                Academic session
-              </p>
+              <p className="eyebrow text-brass-600">Academic session</p>
               {currentYear ? (
                 <>
                   <h2 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-slate-900">
@@ -418,9 +412,7 @@ export default async function DashboardPage() {
         <Card className="relative overflow-hidden p-0">
           <div className="grid h-full sm:grid-cols-[1fr_150px]">
             <div className="p-5">
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-brass-600">
-                {identity.label}
-              </p>
+              <p className="eyebrow text-brass-600">{identity.label}</p>
               <h2 className="mt-1 font-display text-xl font-extrabold tracking-tight text-slate-900">
                 Dress code
               </h2>

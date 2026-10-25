@@ -107,7 +107,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
   return (
     <div data-campus={identity.theme} className="campus-surface min-h-screen">
-      <aside className="campus-sidebar fixed inset-y-0 left-0 z-30 hidden w-72 flex-col overflow-hidden border-r border-white/5 lg:flex">
+      <aside className="campus-sidebar fixed inset-y-0 left-0 z-30 hidden w-72 flex-col overflow-hidden border-r border-white/5 lg:flex motion-safe:animate-reveal">
         <span aria-hidden className="uniform-stripe absolute inset-x-0 top-0 z-10 h-1" />
         <div
           aria-hidden
@@ -148,8 +148,8 @@ export default async function DashboardLayout({ children }: { children: React.Re
       </aside>
 
       <div className="lg:pl-72">
-        <header className="sticky top-0 z-20 border-b border-slate-200/80 bg-paper-100/85 backdrop-blur-xl">
-          <div className="flex h-[4.5rem] items-center justify-between gap-4 px-4 sm:px-6">
+        <header className="sticky top-0 z-20 border-b border-slate-200/70 bg-paper-100/85 shadow-[0_1px_0_rgb(255_255_255/0.6)_inset] backdrop-blur-xl motion-safe:animate-[reveal_0.45s_cubic-bezier(0.22,1,0.36,1)_0.06s_both]">
+          <div className="flex h-[4rem] items-center justify-between gap-4 px-4 sm:px-6">
             <div className="lg:hidden">
               <BrandMark identity={identity} />
             </div>
@@ -174,10 +174,14 @@ export default async function DashboardLayout({ children }: { children: React.Re
             </div>
             <div className="flex items-center gap-3">
               <div className="hidden text-right sm:block">
-                <p className="text-sm font-semibold text-slate-900">{user.profile.full_name}</p>
-                <p className="text-[11px] text-slate-500">@{user.profile.username}</p>
+                <p className="text-sm font-semibold leading-5 text-slate-900">
+                  {user.profile.full_name}
+                </p>
+                <p className="font-ledger text-[11px] leading-4 text-slate-500">
+                  @{user.profile.username}
+                </p>
               </div>
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-royal-700 font-display text-xs font-bold text-paper-50 ring-2 ring-white">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-royal-700 font-display text-xs font-bold text-paper-50 shadow-[0_2px_8px_rgb(0_51_135/0.35)] ring-2 ring-white">
                 {initials(user.profile.full_name)}
               </div>
               <div className="hidden flex-wrap items-center gap-1 md:flex">
@@ -196,7 +200,9 @@ export default async function DashboardLayout({ children }: { children: React.Re
           <MobileNav items={navItems} />
         </header>
 
-        <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:py-8">{children}</main>
+        <main className="scroll-slim mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:py-8 motion-safe:animate-[reveal_0.5s_cubic-bezier(0.22,1,0.36,1)_0.12s_both]">
+          {children}
+        </main>
       </div>
     </div>
   );

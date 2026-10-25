@@ -102,14 +102,18 @@ export function SidebarNav({ items }: { items: NavItem[] }) {
   return (
     <nav className="flex flex-col px-3">
       {sections.map((section, index) => (
-        <div key={section.title}>
+        <div key={section.title} className="flex flex-col">
           <p
             className={cn(
-              'px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/35',
+              'flex items-center gap-2 px-3 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/35',
               index === 0 ? 'pt-1' : 'pt-5'
             )}
           >
             {section.title}
+            <span
+              aria-hidden
+              className="ml-1 h-px flex-1 bg-[linear-gradient(90deg,rgb(255_255_255/0.12),transparent)]"
+            />
           </p>
           <div className="flex flex-col gap-0.5">
             {section.items.map((item) => {
@@ -122,10 +126,10 @@ export function SidebarNav({ items }: { items: NavItem[] }) {
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'group relative flex items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors',
+                    'group relative flex items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium transition-[background-color,color,transform] duration-150',
                     active
-                      ? 'bg-white text-royal-800 shadow-[0_8px_24px_-12px_rgb(0_0_0_/_0.55)]'
-                      : 'text-white/60 hover:bg-white/[0.07] hover:text-white'
+                      ? 'bg-white text-royal-800 shadow-[0_10px_28px_-14px_rgb(0_0_0/0.6)]'
+                      : 'text-white/60 hover:bg-white/[0.07] hover:text-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-bright-400 active:translate-y-px'
                   )}
                 >
                   {active ? (
@@ -133,7 +137,7 @@ export function SidebarNav({ items }: { items: NavItem[] }) {
                   ) : null}
                   <Icon
                     className={cn(
-                      'h-4 w-4 shrink-0 transition-colors',
+                      'h-4 w-4 shrink-0 transition-[color,transform] duration-150 group-hover:translate-x-0.5',
                       active ? 'text-bright-600' : 'text-white/35 group-hover:text-white/70'
                     )}
                     aria-hidden

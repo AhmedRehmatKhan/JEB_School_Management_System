@@ -102,13 +102,7 @@ export function LoginForm() {
           </div>
         ) : null}
 
-        <Button
-          type="submit"
-          variant="primary"
-          size="lg"
-          className="w-full"
-          disabled={isSubmitting}
-        >
+        <Button type="submit" variant="primary" size="lg" className="w-full" loading={isSubmitting}>
           {isSubmitting ? 'Signing in…' : 'Sign in'}
         </Button>
       </form>
