@@ -182,3 +182,19 @@ Not yet done (blocked or later phases):
 - `db:generate` (typed database client) needs a Supabase access token
 - Supabase Auth → URL Configuration (`http://localhost:3000`) for email-based flows
 - Expo mobile app (after web modules stabilize)
+
+## Deploy to Vercel
+
+This is a Next.js server app, so deploy it with Vercel's **Next.js** framework preset (do not use static export).
+
+1. Set **Root Directory** to `apps/web` and enable **Include source files outside of the Root Directory**. The app imports the shared `@jeb/shared` workspace from `packages/shared`.
+2. Leave the Next.js build and output settings at their defaults (`next build` and `.next`). Vercel detects npm from the root `package-lock.json`.
+3. Add these variables in Vercel for both **Production** and **Preview**, using the values from the Supabase project:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (the publishable/anon key)
+   - `SUPABASE_SECRET_KEY` (server-only; never prefix with `NEXT_PUBLIC_`)
+   - `NEXT_PUBLIC_APP_URL` (the deployed site's `https://` URL)
+4. Redeploy after saving the variables. `apps/web/.env.local` is for local development and is not included in Git deployments.
+5. Check `https://<your-domain>/api/v1/health`; a configured Supabase connection reports `"db":"ok"`.
+
+Vercel's [monorepo setup guide](https://vercel.com/docs/monorepos) explains the root-directory setting and shared source files. See [environment variables](https://vercel.com/docs/environment-variables) for deployment scopes and redeploy behavior.
