@@ -156,6 +156,38 @@ body {
   accent-color: var(--color-bright-600);
 }
 
+/* Animated ambient gradient — slow drift behind the dashboard shell */
+@keyframes ambient-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(-2%, 1.5%, 0) scale(1.04);
+  }
+  66% {
+    transform: translate3d(2%, -1%, 0) scale(0.97);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body::before {
+    content: '';
+    position: fixed;
+    inset: -10%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(40rem 40rem at 15% 20%, rgb(4 137 225 / 0.07), transparent 60%),
+      radial-gradient(50rem 50rem at 85% 80%, rgb(81 183 66 / 0.05), transparent 60%),
+      radial-gradient(35rem 35rem at 50% 50%, rgb(219 39 119 / 0.03), transparent 60%);
+    filter: blur(40px);
+    animation: ambient-drift 28s ease-in-out infinite;
+  }
+}
+
 @layer components {
   /*
    * The one eyebrow treatment. Replaces the ad-hoc
@@ -204,6 +236,21 @@ body {
     auto,
     auto;
   background-attachment: fixed;
+  position: relative;
+}
+
+.campus-surface::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url('/backgrounds/dashboard-nature.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.06;
+  mix-blend-mode: multiply;
 }
 
 .campus-sidebar {
@@ -311,8 +358,10 @@ body {
   background: rgb(4 137 225 / 0.2);
 }
 
-[data-campus='mingc'] ::selection {
-  background: rgb(219 39 119 / 0.18);
+[data-campus='mingc'].campus-surface::after {
+  opacity: 0.04;
+  mix-blend-mode: soft-light;
+  filter: hue-rotate(320deg) saturate(1.4);
 }
 
 .uniform-stripe {

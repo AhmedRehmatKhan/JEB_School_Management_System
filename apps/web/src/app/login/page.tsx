@@ -14,8 +14,21 @@ export default function LoginPage() {
   return (
     <main className="min-h-screen p-3 sm:p-4 lg:p-5">
       <div className="mx-auto grid min-h-[calc(100vh-1.5rem)] max-w-[1500px] overflow-hidden rounded-[1.75rem] border border-slate-200/80 bg-white shadow-lift sm:min-h-[calc(100vh-2rem)] lg:min-h-[calc(100vh-2.5rem)] lg:grid-cols-[1.06fr_0.94fr]">
-        <section className="relative hidden overflow-hidden bg-royal-950 bg-[linear-gradient(155deg,#000f29_0%,#001c49_52%,#003387_100%)] p-8 lg:flex lg:flex-col lg:justify-between xl:p-11">
-          <span aria-hidden className="uniform-stripe absolute inset-x-0 top-0 h-1" />
+        <section className="relative hidden overflow-hidden bg-royal-950 p-8 lg:flex lg:flex-col lg:justify-between xl:p-11">
+          <Image
+            src="/backgrounds/login-campus.jpg"
+            alt=""
+            fill
+            priority
+            className="object-cover opacity-35 mix-blend-luminosity"
+            sizes="50vw"
+            aria-hidden
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 bg-gradient-to-br from-royal-950/90 via-royal-900/70 to-royal-950/95"
+          />
+          <span aria-hidden className="uniform-stripe absolute inset-x-0 top-0 z-10 h-1" />
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0 opacity-[0.06] [background-image:linear-gradient(rgb(255_255_255)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255)_1px,transparent_1px)] [background-size:32px_32px]"
