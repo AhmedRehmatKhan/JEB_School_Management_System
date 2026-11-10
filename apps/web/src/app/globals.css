@@ -150,7 +150,7 @@ body {
     32px 32px,
     auto,
     auto;
-  background-attachment: fixed;
+  background-attachment: scroll;
   color: #15283b;
   font-variant-numeric: tabular-nums;
   accent-color: var(--color-bright-600);
@@ -176,15 +176,14 @@ body {
   body::before {
     content: '';
     position: fixed;
-    inset: -10%;
+    inset: -5%;
     z-index: -1;
     pointer-events: none;
     background:
-      radial-gradient(40rem 40rem at 15% 20%, rgb(4 137 225 / 0.07), transparent 60%),
-      radial-gradient(50rem 50rem at 85% 80%, rgb(81 183 66 / 0.05), transparent 60%),
-      radial-gradient(35rem 35rem at 50% 50%, rgb(219 39 119 / 0.03), transparent 60%);
-    filter: blur(40px);
-    animation: ambient-drift 28s ease-in-out infinite;
+      radial-gradient(40rem 40rem at 15% 20%, rgb(4 137 225 / 0.06), transparent 60%),
+      radial-gradient(50rem 50rem at 85% 80%, rgb(81 183 66 / 0.04), transparent 60%);
+    animation: ambient-drift 20s ease-in-out infinite;
+    will-change: transform;
   }
 }
 
@@ -235,7 +234,7 @@ body {
     32px 32px,
     auto,
     auto;
-  background-attachment: fixed;
+  background-attachment: scroll;
   position: relative;
 }
 
